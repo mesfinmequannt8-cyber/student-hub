@@ -1,0 +1,7 @@
+{
+  "appId": "et.edu.uog.studenthub",
+  "appName": "Student Hub",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

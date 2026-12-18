@@ -1,0 +1,41 @@
+{
+  "name": "student-hub-desktop",
+  "productName": "Student Hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Student Hub (የተማሪ ማዕከል) - University of Gondar - Windows desktop app (Electron)",
+  "author": "University of Gondar students",
+  "main": "main.js",
+  "scripts": {
+    "copy-web": "node ../scripts/copy-web.js app",
+    "start": "npm run copy-web && electron .",
+    "dist": "npm run copy-web && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "et.edu.uog.studenthub",
+    "productName": "Student Hub",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "app/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}
